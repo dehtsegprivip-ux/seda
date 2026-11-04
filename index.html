@@ -489,6 +489,43 @@
                         </select>
                     </div>
 
+                    <!-- Selector adicional de comunas -->
+                    <div class="form-group" id="otra-comuna-container" style="display: none:">
+                        <label for="otra-comuna">
+                            <i class="fas fa-map-marker-alt"></i> Seleccione otra comuna:
+                        </label>
+
+                        <select id="otra-comuna" name=otra_comuna">
+                            <option value="">Seleccione una comuna"</option>
+                            <option value="Angol">Angol</option>
+                            <option value="Collipulli">Collipulli</option>
+                            <option value="Curacautín">Curacautín</option>
+                            <option value="Ercilla">Ercilla</option>
+                            <option value="Lonquimay">Lonquimay</option>
+                            <option value="Los Sauces">Los Sauces</option>
+                            <option value="Lumaco">Lumaco</option>
+                            <option value="Purén">Purén</option>
+                            <option value="Traiguén">Traiguén</option>
+                            <option value="Victoria">Victoria</option>
+                            <option value="Lautaro">Lautaro</option>
+                            <option value="Perquenco">Perquenco</option>
+                            <option value="Galvarino">Galvarino</option>
+                            <option value="Vilcún">Vilcún</option>
+                            <option value="Melipeuco">Melipeuco</option>
+                            <option value="Cunco">Cunco</option>
+                            <option value="Freire">Freire</option>
+                            <option value="Pitrufquén">Pitrufquén</option>
+                            <option value="Gorbea">Gorbea</option>
+                            <option value="Loncoche">Loncoche</option>
+                            <option value="Villarrica">Villarrica</option>
+                            <option value="Pucón">Pucón</option>
+                            <option value="Curarrehue">Curarrehue</option>
+                            <option value="Toltén">Toltén</option>
+                            <option value="Teodoro Schmidt">Teodoro Schmidt</option>
+                            <option value="Saavedra">Saavedra</option>
+                        </select>
+                    </div>
+
                     <!-- Selector de Servicios -->
                     <div class="form-group">
                         <label for="servicio"><i class="fas fa-concierge-bell"></i> Selecciona el Servicio Deseado:</label>
@@ -1104,6 +1141,33 @@ function subirArriba() {
   document.body.scrollTop = 0; // Para navegadores Safari
   document.documentElement.scrollTop = 0; // Para Chrome, Firefox, IE y Opera
 }
+</script>
+
+                    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const comuna = document.getElementById("comuna");
+    const otraComunaContainer = document.getElementById("otra-comuna-container");
+    const otraComuna = document.getElementById("otra-comuna");
+
+    comuna.addEventListener("change", function () {
+
+        if (this.value === "Otra") {
+
+            otraComunaContainer.style.display = "block";
+            otraComuna.required = true;
+
+        } else {
+
+            otraComunaContainer.style.display = "none";
+            otraComuna.required = false;
+            otraComuna.value = "";
+
+        }
+
+    });
+
+});
 </script>
 
 </body>
